@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FaceSwap">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#141b2b"/>
+      <stop offset="1" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="10" y1="14" x2="38" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2ff66"/>
+      <stop offset="1" stop-color="#a8f03c"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="30" y1="14" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8bffd1"/>
+      <stop offset="1" stop-color="#43e6b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+  <g fill="none" stroke="url(#lime)" stroke-width="3.4" stroke-linecap="round">
+    <circle cx="22" cy="25" r="8.5"/>
+    <path d="M7.5 53c0-7.4 6.1-12.2 14.5-12.2S36.5 45.6 36.5 53"/>
+  </g>
+  <g fill="url(#mint)">
+    <circle cx="43" cy="27" r="8"/>
+    <path d="M33.5 53c0-6.6 5.1-10.9 11.2-10.9S56 46.4 56 53z"/>
+  </g>
+</svg>
