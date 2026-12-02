@@ -18,8 +18,8 @@ export function videoSettings(q: VideoQuality, meta: VideoMeta | null) {
   if (q !== "max") out.frameRate = q === "fast" ? 24 : 30;
   if (meta && Math.min(meta.w, meta.h) > cap) {
     const k = cap / Math.min(meta.w, meta.h);
-    out.width = Math.round(meta.w * k / 2) * 2;
-    out.height = Math.round(meta.h * k / 2) * 2;
+    out.width = Math.round((meta.w * k) / 2) * 2;
+    out.height = Math.round((meta.h * k) / 2) * 2;
   }
   return out;
 }
@@ -31,7 +31,12 @@ export function presetRange(duration: number, start: number, seconds: number): [
 }
 
 /** Conservative unsharp mask; applied only to generated face pixels. */
-export function sharpenFace(pixels: Uint8ClampedArray, width: number, height: number, strength = 0.35) {
+export function sharpenFace(
+  pixels: Uint8ClampedArray,
+  width: number,
+  height: number,
+  strength = 0.35,
+) {
   const original = pixels.slice();
   for (let y = 1; y < height - 1; y++) {
     for (let x = 1; x < width - 1; x++) {
@@ -39,7 +44,12 @@ export function sharpenFace(pixels: Uint8ClampedArray, width: number, height: nu
       if ((original[i + 3] ?? 0) < 240) continue;
       for (let c = 0; c < 3; c++) {
         const center = original[i + c] ?? 0;
-        const mean = ((original[i - 4 + c] ?? center) + (original[i + 4 + c] ?? center) + (original[i - width * 4 + c] ?? center) + (original[i + width * 4 + c] ?? center)) / 4;
+        const mean =
+          ((original[i - 4 + c] ?? center) +
+            (original[i + 4 + c] ?? center) +
+            (original[i - width * 4 + c] ?? center) +
+            (original[i + width * 4 + c] ?? center)) /
+          4;
         const detail = Math.max(-16, Math.min(16, center - mean));
         pixels[i + c] = center + detail * strength;
       }

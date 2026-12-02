@@ -26,15 +26,14 @@ The fast mode skips steps 2–3 and warps the source triangles directly, which i
 
 ## Tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Framework | TanStack Start, TanStack Router, TanStack Query |
-| UI | React 19, TypeScript, Tailwind CSS v4, shadcn/ui |
-| Computer vision | MediaPipe Tasks Vision, ONNX Runtime Web (WebGPU / WASM) |
-| Models | InSwapper 128, ArcFace |
-| Media | Mediabunny |
-| Backend (optional) | Supabase, server functions |
-| Testing | Vitest |
+| Layer              | Technology                                               |
+| ------------------ | -------------------------------------------------------- |
+| Framework          | TanStack Start, TanStack Router, TanStack Query          |
+| UI                 | React 19, TypeScript, Tailwind CSS v4, shadcn/ui         |
+| Computer vision    | MediaPipe Tasks Vision, ONNX Runtime Web (WebGPU / WASM) |
+| Models             | InSwapper 128, ArcFace                                   |
+| Media              | Mediabunny                                               |
+| Testing            | Vitest                                                   |
 
 ## Getting started
 
@@ -54,27 +53,19 @@ npm run dev
 
 ## Environment variables
 
-Copy `.env.example` to `.env` and fill in only what you need. The on-device pipeline works without any of them; the cloud mode and the optional account features do not.
-
-```bash
-SUPABASE_URL=
-SUPABASE_PUBLISHABLE_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-LOVABLE_API_KEY=
-CRON_SECRET=
-CRON_SECRET_PREVIOUS=
-```
+None. Face swap runs entirely in the browser — copy `.env.example` to `.env` only if you
+add your own integration later.
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `bun run dev` | Start the Vite dev server |
-| `bun run build` | Production build |
+| Command           | Description                  |
+| ----------------- | ---------------------------- |
+| `bun run dev`     | Start the Vite dev server    |
+| `bun run build`   | Production build             |
 | `bun run preview` | Preview the production build |
-| `bun run test` | Run the Vitest suite |
-| `bun run lint` | Lint the project |
-| `bun run format` | Format with Prettier |
+| `bun run test`    | Run the Vitest suite         |
+| `bun run lint`    | Lint the project             |
+| `bun run format`  | Format with Prettier         |
 
 ## Project structure
 
@@ -87,8 +78,6 @@ src/
     inswapper.ts   ONNX session management, model loading
     face-appearance.ts
     video-settings.ts
-    cloudswap.functions.ts  server-side cloud swap
-  integrations/    Supabase clients (browser / server)
   test/            Vitest suites
 ```
 

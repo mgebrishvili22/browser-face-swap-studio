@@ -30,8 +30,8 @@
  */
 
 @theme inline {
-  --font-sans: 'Noto Sans Georgian', system-ui, sans-serif;
-  --font-display: 'Unbounded', 'Noto Sans Georgian', sans-serif;
+  --font-sans: "Noto Sans Georgian", system-ui, sans-serif;
+  --font-display: "Unbounded", "Noto Sans Georgian", sans-serif;
   --shadow-glow: 0 0 40px -8px var(--primary);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
