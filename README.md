@@ -10,8 +10,7 @@ Built with **TanStack Start + React 19 + TypeScript**, using **MediaPipe** for f
 - **Instant preview mode** — landmark triangle warping gives an immediate, zero-download preview before the neural model is loaded.
 - **Video support with a real timeline** — trim a clip, choose the frame range, and export video with audio using Mediabunny.
 - **Appearance controls** — colour transfer, edge feathering, and lighting adjustments to blend the swapped face into the target.
-- **Optional cloud mode** — higher-resolution stills and 3–10 second clips through a server-side AI gateway.
-- **Privacy by default** — photos stay on the device unless cloud mode is explicitly selected.
+- **Privacy by design** — source photos, video frames, and ONNX inference stay in the browser.
 - **Tested** — Vitest unit tests around the face-swap pipeline.
 
 ## How it works
@@ -53,8 +52,7 @@ npm run dev
 
 ## Environment variables
 
-None. Face swap runs entirely in the browser — copy `.env.example` to `.env` only if you
-add your own integration later.
+No environment variables are required. The checked-in `.env.example` only documents that the app runs in the browser.
 
 ## Scripts
 
